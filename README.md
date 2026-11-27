@@ -405,6 +405,8 @@ literally 0.00 ms).
 
 ### `main.py` — the whole engine (1,876 lines)
 
+![main.py](https://raw.githubusercontent.com/kimanicollier44-cmyk/Q187x5/main/assets/scripts/script-main.png)
+
 Everything lives here. Top to bottom: the project constants and the
 14-lane table (`LANES`, `LANE_TITLES`); the `_div()` record builder and
 the 935-entry `DIVISIONS` registry (divisions 1–187 are Quantum187's
@@ -447,6 +449,8 @@ flowchart TD
 
 ### `make_cover.py` — PIL cover generator (128 lines)
 
+![make_cover.py](https://raw.githubusercontent.com/kimanicollier44-cmyk/Q187x5/main/assets/scripts/script-make-cover.png)
+
 Regenerates `assets/cover.png` at exactly 2736×912. Pure Pillow with a
 fixed seed (`random.Random(20261127)`), so the art is reproducible:
 a dark grid and star field, violet/cyan accent bars, a quantum-orbit
@@ -471,6 +475,8 @@ flowchart TD
 
 ### `conftest.py` — pytest bootstrap (4 lines)
 
+![conftest.py](https://raw.githubusercontent.com/kimanicollier44-cmyk/Q187x5/main/assets/scripts/script-conftest.png)
+
 Four lines that make the test suite work from any working directory:
 it inserts the repo root (its own directory) at the front of
 `sys.path`, so `tests/test_main.py` can simply `import main`.
@@ -485,6 +491,8 @@ flowchart TD
 ```
 
 ### `tests/test_main.py` — pytest suite (1,757 lines, 54 tests)
+
+![tests/test_main.py](https://raw.githubusercontent.com/kimanicollier44-cmyk/Q187x5/main/assets/scripts/script-tests.png)
 
 The suite is large because it embeds the full expected-name snapshots
 it checks against. Its 28 test functions (54 tests with
@@ -518,6 +526,8 @@ flowchart TD
 ```
 
 ### `Dockerfile` — container build (brief)
+
+![Dockerfile](https://raw.githubusercontent.com/kimanicollier44-cmyk/Q187x5/main/assets/scripts/script-dockerfile.png)
 
 Five effective lines: start from `python:3.12-slim`, set `/app` as the
 working directory, copy in `main.py` (the whole engine), copy in
